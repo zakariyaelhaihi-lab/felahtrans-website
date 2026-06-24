@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Felahtrans — نقل فلاحي موثوق</title>
+<meta name="description" content="Felahtrans - تطبيق يربط الفلاحين وتجار الجملة بسائقين موثقين للنقل الفلاحي في المغرب">
+<link rel="icon" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;color:#333;background:#fff;overflow-x:hidden}
+.fr-text{display:none}
+body.fr .ar-text{display:none}
+body.fr .fr-text{display:inline}
+body.fr .ar-block{display:none!important}
+body.fr .fr-block{display:block!important}
+.ar-block{display:block}
+.fr-block{display:none}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* NAV */
+nav{background:#1B4F2E;padding:14px 0;position:sticky;top:0;z-index:100}
+nav .container{display:flex;justify-content:space-between;align-items:center}
+.nav-logo{color:white;font-size:22px;font-weight:800;text-decoration:none;font-family:'Montserrat',sans-serif;letter-spacing:1px}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-links a{color:#A8D5B5;text-decoration:none;font-size:13px;font-weight:600;transition:color 0.2s}
+.nav-links a:hover{color:white}
+.lang-btn{background:rgba(255,255,255,0.15);color:white;border:none;padding:6px 16px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:700;font-family:'Cairo',sans-serif;transition:background 0.2s}
+.lang-btn:hover{background:rgba(255,255,255,0.3)}
+
+/* HERO */
+.hero{background:#1B4F2E;padding:80px 0 60px;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(transparent,rgba(0,0,0,0.1))}
+.hero-badge{display:inline-block;background:rgba(255,255,255,0.12);color:#C0DD97;padding:6px 18px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:20px}
+.hero h1{color:white;font-size:44px;font-weight:800;margin-bottom:14px;line-height:1.3}
+.hero p{color:#A8D5B5;font-size:18px;max-width:650px;margin:0 auto 32px;line-height:1.7}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+.btn-primary{background:white;color:#1B4F2E;padding:14px 36px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px;transition:transform 0.2s,background 0.2s;font-family:'Cairo',sans-serif}
+.btn-primary:hover{background:#EAF3DE;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:white;padding:14px 36px;border-radius:12px;border:2px solid rgba(255,255,255,0.3);text-decoration:none;font-weight:700;font-size:16px;transition:border-color 0.2s;font-family:'Cairo',sans-serif}
+.btn-outline:hover{border-color:white}
+.btn-green{background:#1B4F2E;color:white;padding:14px 36px;border-radius:12px;text-decoration:none;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-family:'Cairo',sans-serif;transition:background 0.2s}
+.btn-green:hover{background:#2D7A45}
+
+/* STATS */
+.stats{background:#EAF3DE;padding:40px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat-item h3{font-size:36px;color:#1B4F2E;font-weight:800}
+.stat-item p{font-size:13px;color:#3B6D11;font-weight:600}
+
+/* SECTIONS */
+.section{padding:70px 0}
+.section-alt{background:#f9f9f9}
+.section-title{text-align:center;font-size:32px;color:#1B4F2E;font-weight:800;margin-bottom:8px}
+.section-sub{text-align:center;font-size:15px;color:#666;margin-bottom:50px;max-width:600px;margin-left:auto;margin-right:auto;line-height:1.7}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feature-card{background:white;border-radius:16px;padding:28px;text-align:center;border:1px solid #eee;transition:transform 0.2s,box-shadow 0.2s}
+.feature-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(27,79,46,0.1)}
+.feature-icon{font-size:44px;margin-bottom:14px}
+.feature-card h3{font-size:16px;color:#1B4F2E;margin-bottom:8px;font-weight:700}
+.feature-card p{font-size:13px;color:#666;line-height:1.6}
+
+/* HOW IT WORKS */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.step-card{text-align:center;padding:20px}
+.step-num{width:50px;height:50px;border-radius:50%;background:#1B4F2E;color:white;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.step-card h3{font-size:15px;color:#1B4F2E;margin-bottom:6px;font-weight:700}
+.step-card p{font-size:12px;color:#666;line-height:1.5}
+
+/* MISSION / VISION / VALUES */
+.mvv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mvv-card{background:white;border-radius:16px;padding:28px;border:1px solid #eee;text-align:center}
+.mvv-card .mvv-icon{font-size:40px;margin-bottom:12px}
+.mvv-card h3{color:#1B4F2E;font-size:18px;margin-bottom:10px;font-weight:700}
+.mvv-card p{font-size:13px;color:#666;line-height:1.7}
+
+/* FOUNDER */
+.founder-section{display:flex;gap:40px;align-items:center;flex-direction:row-reverse}
+.founder-img{width:200px;height:200px;border-radius:50%;background:#EAF3DE;display:flex;align-items:center;justify-content:center;font-size:80px;flex-shrink:0;border:4px solid #C0DD97}
+.founder-info h3{font-size:24px;color:#1B4F2E;margin-bottom:4px;font-weight:700}
+.founder-info .founder-role{font-size:14px;color:#3B6D11;margin-bottom:16px;font-weight:600}
+.founder-info p{font-size:14px;color:#555;line-height:1.8;margin-bottom:12px}
+.founder-quote{background:#EAF3DE;border-radius:12px;padding:16px 20px;border-right:4px solid #1B4F2E;font-style:italic;color:#1B4F2E;font-size:14px;line-height:1.7;margin-top:16px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.contact-card{background:white;border-radius:16px;padding:24px;text-align:center;border:1px solid #eee}
+.contact-icon{font-size:36px;margin-bottom:10px}
+.contact-card h3{font-size:15px;color:#1B4F2E;margin-bottom:6px;font-weight:700}
+.contact-card p{font-size:13px;color:#666;margin-bottom:12px}
+.contact-card a{color:#1B4F2E;font-weight:700;text-decoration:none;font-size:14px}
+
+/* CTA */
+.cta-section{background:#1B4F2E;padding:60px 0;text-align:center}
+.cta-section h2{color:white;font-size:30px;margin-bottom:12px;font-weight:800}
+.cta-section p{color:#A8D5B5;font-size:16px;margin-bottom:28px}
+
+/* FOOTER */
+footer{background:#111;padding:40px 0 20px;color:#999}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;margin-bottom:30px}
+.footer-brand h3{color:white;font-size:20px;margin-bottom:8px;font-family:'Montserrat',sans-serif}
+.footer-brand p{font-size:13px;line-height:1.6;color:#888}
+.footer-col h4{color:white;font-size:14px;margin-bottom:12px;font-weight:700}
+.footer-col a{display:block;color:#888;text-decoration:none;font-size:13px;margin-bottom:8px;transition:color 0.2s}
+.footer-col a:hover{color:#C0DD97}
+.footer-bottom{border-top:1px solid #333;padding-top:20px;text-align:center;font-size:12px;color:#666}
+
+/* MOBILE */
+@media(max-width:768px){
+  .hero h1{font-size:28px}
+  .hero p{font-size:15px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .features-grid,.mvv-grid,.contact-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
+  .founder-section{flex-direction:column;text-align:center}
+  .founder-quote{border-right:none;border-top:4px solid #1B4F2E}
+  .footer-grid{grid-template-columns:1fr}
+  .nav-links{gap:10px}
+  .nav-links a{font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="container">
+  <a href="index.html" class="nav-logo">FELAHTRANS</a>
+  <div class="nav-links">
+    <a href="#features"><span class="ar-text">المميزات</span><span class="fr-text">Fonctionnalites</span></a>
+    <a href="#about"><span class="ar-text">من نحن</span><span class="fr-text">A propos</span></a>
+    <a href="#contact"><span class="ar-text">اتصل بنا</span><span class="fr-text">Contact</span></a>
+    <a href="privacy.html"><span class="ar-text">الخصوصية</span><span class="fr-text">Confidentialite</span></a>
+    <button class="lang-btn" onclick="toggleLang()">FR / عربي</button>
+  </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div class="container">
+  <div class="hero-badge">
+    <span class="ar-text">🚛 أول تطبيق للنقل الفلاحي في المغرب</span>
+    <span class="fr-text">🚛 La 1ere app de transport agricole au Maroc</span>
+  </div>
+  <h1>
+    <span class="ar-text">نقل فلاحي موثوق<br>من المزرعة إلى السوق</span>
+    <span class="fr-text">Transport agricole fiable<br>de la ferme au marche</span>
+  </h1>
+  <p>
+    <span class="ar-text">Felahtrans يربط الفلاحين وتجار الجملة بسائقين موثقين في جميع أنحاء المغرب. احجز شاحنة، تتبع بضاعتك، وادفع بأمان — كل شيء من هاتفك.</span>
+    <span class="fr-text">Felahtrans connecte les agriculteurs et grossistes avec des chauffeurs verifies dans tout le Maroc. Reservez un camion, suivez votre cargaison et payez en securite — tout depuis votre telephone.</span>
+  </p>
+  <div class="hero-btns">
+    <a href="#download" class="btn-primary">
+      <span class="ar-text">📲 حمّل التطبيق</span>
+      <span class="fr-text">📲 Telecharger l'app</span>
+    </a>
+    <a href="#how" class="btn-outline">
+      <span class="ar-text">كيف يعمل؟</span>
+      <span class="fr-text">Comment ca marche ?</span>
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+<div class="container">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <h3>100%</h3>
+      <p><span class="ar-text">سائقون موثقون</span><span class="fr-text">Chauffeurs verifies</span></p>
+    </div>
+    <div class="stat-item">
+      <h3>24/7</h3>
+      <p><span class="ar-text">متاح على مدار الساعة</span><span class="fr-text">Disponible 24h/24</span></p>
+    </div>
+    <div class="stat-item">
+      <h3>🇲🇦</h3>
+      <p><span class="ar-text">تغطية جميع المدن</span><span class="fr-text">Toutes les villes couvertes</span></p>
+    </div>
+    <div class="stat-item">
+      <h3>0 DH</h3>
+      <p><span class="ar-text">مجاني للتحميل</span><span class="fr-text">Gratuit a telecharger</span></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+<div class="container">
+  <h2 class="section-title">
+    <span class="ar-text">لماذا Felahtrans؟</span>
+    <span class="fr-text">Pourquoi Felahtrans ?</span>
+  </h2>
+  <p class="section-sub">
+    <span class="ar-text">حلول ذكية للنقل الفلاحي — مصممة خصيصاً لاحتياجات الفلاحين والسائقين المغاربة</span>
+    <span class="fr-text">Des solutions intelligentes pour le transport agricole — concues pour les besoins des agriculteurs et chauffeurs marocains</span>
+  </p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <h3><span class="ar-text">حجز فوري</span><span class="fr-text">Reservation instantanee</span></h3>
+      <p><span class="ar-text">احجز شاحنة في ثوانٍ. اختر السائق، حدد الثمن، وانطلق مباشرة. بدون انتظار.</span><span class="fr-text">Reservez un camion en secondes. Choisissez le chauffeur, fixez le prix et c'est parti. Sans attendre.</span></p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📍</div>
+      <h3><span class="ar-text">تتبع مباشر GPS</span><span class="fr-text">Suivi GPS en direct</span></h3>
+      <p><span class="ar-text">تابع بضاعتك لحظة بلحظة على الخريطة. اعرف متى يصل السائق بالضبط.</span><span class="fr-text">Suivez votre cargaison en temps reel sur la carte. Sachez exactement quand le chauffeur arrive.</span></p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <h3><span class="ar-text">دفع آمن</span><span class="fr-text">Paiement securise</span></h3>
+      <p><span class="ar-text">الأموال محفوظة في الضمان حتى تأكيد التسليم. لا يتم الدفع للسائق إلا بعد استلامك للبضاعة.</span><span class="fr-text">L'argent est en depot de garantie jusqu'a confirmation. Le chauffeur n'est paye qu'apres reception.</span></p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛡️</div>
+      <h3><span class="ar-text">سائقون موثقون</span><span class="fr-text">Chauffeurs verifies</span></h3>
+      <p><span class="ar-text">كل سائق يرفع وثائقه: البطاقة الوطنية، رخصة السياقة، بطاقة رمادية، والتأمين. نتحقق من الجميع.</span><span class="fr-text">Chaque chauffeur soumet ses documents : CIN, permis, carte grise et assurance. Nous verifions tout.</span></p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">⭐</div>
+      <h3><span class="ar-text">تقييم السائقين</span><span class="fr-text">Notation des chauffeurs</span></h3>
+      <p><span class="ar-text">قيّم السائق بعد كل رحلة. شاهد تقييمات الآخرين قبل الحجز لاختيار الأفضل.</span><span class="fr-text">Notez le chauffeur apres chaque trajet. Consultez les avis avant de reserver pour choisir le meilleur.</span></p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🧾</div>
+      <h3><span class="ar-text">فواتير تلقائية</span><span class="fr-text">Factures automatiques</span></h3>
+      <p><span class="ar-text">فاتورة تُنشأ تلقائياً بعد كل رحلة. تفاصيل واضحة: السعر، العمولة، صافي الأرباح.</span><span class="fr-text">Facture generee automatiquement apres chaque trajet. Details clairs : prix, commission, gains nets.</span></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section section-alt" id="how">
+<div class="container">
+  <h2 class="section-title">
+    <span class="ar-text">كيف يعمل؟</span>
+    <span class="fr-text">Comment ca marche ?</span>
+  </h2>
+  <p class="section-sub">
+    <span class="ar-text">أربع خطوات بسيطة — من الطلب إلى التسليم</span>
+    <span class="fr-text">Quatre etapes simples — de la commande a la livraison</span>
+  </p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3><span class="ar-text">انشر طلبك</span><span class="fr-text">Publiez votre demande</span></h3>
+      <p><span class="ar-text">حدد نوع البضاعة، المدينة، الوجهة، والسعر. أو احجز سائقاً فورياً.</span><span class="fr-text">Indiquez le type de marchandise, la ville, la destination et le prix. Ou reservez instantanement.</span></p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3><span class="ar-text">السائق يقبل</span><span class="fr-text">Le chauffeur accepte</span></h3>
+      <p><span class="ar-text">سائق موثق يقبل طلبك. تحصل على رقمه ورمز التسليم السري.</span><span class="fr-text">Un chauffeur verifie accepte. Vous recevez son numero et un code de livraison secret.</span></p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3><span class="ar-text">تتبع مباشر</span><span class="fr-text">Suivi en direct</span></h3>
+      <p><span class="ar-text">تابع الشاحنة على الخريطة. تواصل مع السائق عبر الشات المدمج.</span><span class="fr-text">Suivez le camion sur la carte. Communiquez avec le chauffeur via le chat integre.</span></p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <h3><span class="ar-text">تأكيد وتقييم</span><span class="fr-text">Confirmation et avis</span></h3>
+      <p><span class="ar-text">أكد الاستلام بالرمز السري. قيّم السائق. الأموال تُحرر تلقائياً.</span><span class="fr-text">Confirmez avec le code secret. Notez le chauffeur. L'argent est libere automatiquement.</span></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- MISSION VISION VALUES -->
+<section class="section" id="mission">
+<div class="container">
+  <h2 class="section-title">
+    <span class="ar-text">رسالتنا ورؤيتنا</span>
+    <span class="fr-text">Notre mission et vision</span>
+  </h2>
+  <p class="section-sub">
+    <span class="ar-text">نؤمن بأن كل فلاح يستحق نقلاً موثوقاً وعادلاً لمحاصيله</span>
+    <span class="fr-text">Nous croyons que chaque agriculteur merite un transport fiable et equitable pour ses recoltes</span>
+  </p>
+  <div class="mvv-grid">
+    <div class="mvv-card">
+      <div class="mvv-icon">🎯</div>
+      <h3><span class="ar-text">رسالتنا</span><span class="fr-text">Notre mission</span></h3>
+      <p><span class="ar-text">تسهيل النقل الفلاحي في المغرب عبر تقنية بسيطة تربط الفلاحين بسائقين موثوقين، مع ضمان الشفافية والأمان في كل رحلة.</span><span class="fr-text">Faciliter le transport agricole au Maroc grace a une technologie simple qui connecte les agriculteurs avec des chauffeurs fiables, en garantissant transparence et securite a chaque trajet.</span></p>
+    </div>
+    <div class="mvv-card">
+      <div class="mvv-icon">🔭</div>
+      <h3><span class="ar-text">رؤيتنا</span><span class="fr-text">Notre vision</span></h3>
+      <p><span class="ar-text">أن نصبح المنصة الأولى للنقل الفلاحي في المغرب وشمال أفريقيا. نطمح لخدمة كل فلاح — من سوس إلى الريف — بنقل سريع وآمن وبأثمنة عادلة.</span><span class="fr-text">Devenir la plateforme numero 1 du transport agricole au Maroc et en Afrique du Nord. Nous aspirons a servir chaque agriculteur — de Souss au Rif — avec un transport rapide, sur et a prix equitable.</span></p>
+    </div>
+    <div class="mvv-card">
+      <div class="mvv-icon">💎</div>
+      <h3><span class="ar-text">قيمنا</span><span class="fr-text">Nos valeurs</span></h3>
+      <p><span class="ar-text">الثقة — كل سائق موثق ومُراجع. الشفافية — أسعار واضحة بدون مفاجآت. الدعم — فريقنا متاح دائماً. العدالة — الفلاح والسائق يربحان معاً.</span><span class="fr-text">Confiance — chaque chauffeur verifie. Transparence — prix clairs sans surprises. Support — notre equipe toujours disponible. Equite — agriculteur et chauffeur gagnent ensemble.</span></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- FOUNDER -->
+<section class="section section-alt" id="about">
+<div class="container">
+  <h2 class="section-title">
+    <span class="ar-text">قصة المؤسس</span>
+    <span class="fr-text">L'histoire du fondateur</span>
+  </h2>
+  <p class="section-sub">
+    <span class="ar-text">من حقول تارودانت إلى تطبيق يخدم فلاحي المغرب</span>
+    <span class="fr-text">Des champs de Taroudant a une app au service des agriculteurs marocains</span>
+  </p>
+  <div class="founder-section">
+    <div class="founder-img">👨‍💼</div>
+    <div class="founder-info">
+      <h3>Zakariya Elhaihi</h3>
+      <p class="founder-role">
+        <span class="ar-text">المؤسس والمدير التنفيذي — Felahtrans</span>
+        <span class="fr-text">Fondateur et CEO — Felahtrans</span>
+      </p>
+      <div class="ar-block">
+        <p>ترعرعت في أولاد تايمة بتارودانت، في قلب منطقة سوس — أغنى منطقة فلاحية في المغرب. كل يوم كنت أشاهد الفلاحين يكافحون للعثور على شاحنات لنقل محاصيلهم. طماطم، برتقال، خضراوات — كلها تنتظر في العراء تحت الشمس بينما يبحث الفلاح عن سائق بالهاتف أو على جنب الطريق.</p>
+        <p>رأيت كيف يخسر الفلاحون أموالهم بسبب الوسطاء. رأيت بضاعة تتلف لأنها انتظرت أياماً. رأيت سائقين يعودون فارغين لأنهم لا يجدون حمولة. المشكلة واضحة: لا يوجد نظام يربط بينهم.</p>
+        <p>لهذا أسست Felahtrans — ليكون الجسر الرقمي بين الفلاح والسائق. تطبيق بسيط، بالعربية والفرنسية، يفهم احتياجات الفلاح المغربي ويحترم عمل السائق.</p>
+        <div class="founder-quote">
+          "كل فلاح في المغرب يستحق نقلاً موثوقاً لمحاصيله. Felahtrans ليس مجرد تطبيق — إنه وعد بأن بضاعتك ستصل بأمان وبثمن عادل."
+        </div>
+      </div>
+      <div class="fr-block">
+        <p>J'ai grandi a Ouled Teima, Taroudant, au coeur de la region du Souss — la zone agricole la plus riche du Maroc. Chaque jour, je voyais les agriculteurs lutter pour trouver des camions pour transporter leurs recoltes. Tomates, oranges, legumes — tout attendait en plein soleil pendant que l'agriculteur cherchait un chauffeur par telephone ou au bord de la route.</p>
+        <p>J'ai vu comment les agriculteurs perdaient de l'argent a cause des intermediaires. J'ai vu des marchandises se deteriorer apres des jours d'attente. J'ai vu des chauffeurs rentrer a vide faute de chargement. Le probleme etait clair : il n'y avait aucun systeme pour les connecter.</p>
+        <p>C'est pourquoi j'ai fonde Felahtrans — pour etre le pont numerique entre l'agriculteur et le chauffeur. Une application simple, en arabe et en francais, qui comprend les besoins de l'agriculteur marocain et respecte le travail du chauffeur.</p>
+        <div class="founder-quote">
+          "Chaque agriculteur au Maroc merite un transport fiable pour ses recoltes. Felahtrans n'est pas qu'une application — c'est la promesse que votre marchandise arrivera en securite et a un prix equitable."
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+<div class="container">
+  <h2 class="section-title">
+    <span class="ar-text">تواصل معنا</span>
+    <span class="fr-text">Contactez-nous</span>
+  </h2>
+  <p class="section-sub">
+    <span class="ar-text">فريقنا متاح دائماً لمساعدتك</span>
+    <span class="fr-text">Notre equipe est toujours disponible pour vous aider</span>
+  </p>
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="contact-icon">📱</div>
+      <h3>WhatsApp</h3>
+      <p><span class="ar-text">تواصل معنا مباشرة</span><span class="fr-text">Contactez-nous directement</span></p>
+      <a href="https://wa.me/212752201061" target="_blank">+212 752 201 061</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📧</div>
+      <h3>Email</h3>
+      <p><span class="ar-text">راسلنا عبر البريد</span><span class="fr-text">Envoyez-nous un email</span></p>
+      <a href="mailto:zakariyaelhaihi@gmail.com">zakariyaelhaihi@gmail.com</a>
+    </div>
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <h3><span class="ar-text">العنوان</span><span class="fr-text">Adresse</span></h3>
+      <p><span class="ar-text">أولاد تايمة، تارودانت</span><span class="fr-text">Ouled Teima, Taroudant</span></p>
+      <a href="#">🇲🇦 Morocco</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="download">
+<div class="container">
+  <h2>
+    <span class="ar-text">حمّل التطبيق الآن مجاناً</span>
+    <span class="fr-text">Telechargez l'app gratuitement</span>
+  </h2>
+  <p>
+    <span class="ar-text">انضم لآلاف الفلاحين والسائقين الذين يستخدمون Felahtrans</span>
+    <span class="fr-text">Rejoignez les agriculteurs et chauffeurs qui utilisent Felahtrans</span>
+  </p>
+  <div class="hero-btns">
+    <a href="#" class="btn-primary">
+      <span class="ar-text">📲 Google Play — قريباً</span>
+      <span class="fr-text">📲 Google Play — Bientot</span>
+    </a>
+    <a href="https://wa.me/212752201061" class="btn-outline" target="_blank">
+      <span class="ar-text">💬 تواصل عبر WhatsApp</span>
+      <span class="fr-text">💬 Contacter via WhatsApp</span>
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>FELAHTRANS</h3>
+      <p><span class="ar-text">نقل فلاحي موثوق — من المزرعة إلى السوق. أول تطبيق للنقل الفلاحي في المغرب.</span><span class="fr-text">Transport agricole de confiance — de la ferme au marche. La 1ere app de transport agricole au Maroc.</span></p>
+    </div>
+    <div class="footer-col">
+      <h4><span class="ar-text">روابط</span><span class="fr-text">Liens</span></h4>
+      <a href="#features"><span class="ar-text">المميزات</span><span class="fr-text">Fonctionnalites</span></a>
+      <a href="#how"><span class="ar-text">كيف يعمل</span><span class="fr-text">Comment ca marche</span></a>
+      <a href="#about"><span class="ar-text">من نحن</span><span class="fr-text">A propos</span></a>
+      <a href="#contact"><span class="ar-text">اتصل بنا</span><span class="fr-text">Contact</span></a>
+    </div>
+    <div class="footer-col">
+      <h4><span class="ar-text">قانوني</span><span class="fr-text">Legal</span></h4>
+      <a href="privacy.html"><span class="ar-text">سياسة الخصوصية</span><span class="fr-text">Politique de confidentialite</span></a>
+      <a href="terms.html"><span class="ar-text">شروط الاستخدام</span><span class="fr-text">Conditions d'utilisation</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2025 Felahtrans. <span class="ar-text">جميع الحقوق محفوظة.</span><span class="fr-text">Tous droits reserves.</span>
+  </div>
+</div>
+</footer>
+
+<script>
+function toggleLang(){
+  document.body.classList.toggle('fr');
+  if(document.body.classList.contains('fr')){
+    document.documentElement.lang='fr';
+    document.documentElement.dir='ltr';
+  }else{
+    document.documentElement.lang='ar';
+    document.documentElement.dir='rtl';
+  }
+}
+</script>
+</body>
+</html>
